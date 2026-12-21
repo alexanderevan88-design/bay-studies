@@ -85,6 +85,9 @@ export interface QuickCheck {
   detail: string;
 }
 
+/** How the apply link opens: a password portal vs a public screener. */
+export type StudyAccessKind = "portal" | "direct";
+
 export interface PrequalResult {
   bucket: PrequalBucket;
   score: number;
@@ -94,6 +97,9 @@ export interface PrequalResult {
   firmId: string | null;
   firmJoined: boolean;
   directLink: boolean;
+  /** True when the study sits behind a firm login (Curion, Sago, L&E FMP, Tasteocracy portal). */
+  portalLogin: boolean;
+  accessKind: StudyAccessKind;
   firmNotes: string[];
 }
 

@@ -11,7 +11,11 @@
     "test:inbound": "bash scripts/test-inbound.sh",
     "test:parse": "npx --yes tsx scripts/parse-apply-url.test.ts",
     "cl:import": "npx --yes tsx scripts/craigslist-etc-import.ts",
-    "test:near-dup": "npx --yes tsx scripts/near-duplicate.test.ts"
+    "test:near-dup": "npx --yes tsx scripts/near-duplicate.test.ts",
+    "test:hub": "npx --yes tsx scripts/hub-prequal.test.ts",
+    "test:extension": "node --test extension/tests/*.test.js",
+    "build:extension": "node extension/scripts/build.mjs",
+    "test": "npm run test:parse && npm run test:near-dup && npm run test:hub && npm run test:extension"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
@@ -25,6 +29,7 @@
     "@types/react-dom": "^18",
     "eslint": "^8",
     "eslint-config-next": "14.2.35",
+    "jsdom": "^31.3.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

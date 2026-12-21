@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bay Studies Autofill · Profile</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <div class="options">
+      <div class="brand">
+        <div class="mark">B</div>
+        <div>
+          <h1>Saved profile</h1>
+          <p class="note">Stays on this device. Never passwords, SSNs, IDs, or cards.</p>
+        </div>
+      </div>
+      <form id="form">
+        <label>Full name <input name="fullName" autocomplete="name" /></label>
+        <div class="row">
+          <div><label>Email <input name="email" type="email" /></label></div>
+          <div><label>Phone <input name="phone" type="tel" /></label></div>
+        </div>
+        <label>Street address <input name="streetAddress" /></label>
+        <div class="row">
+          <div><label>City <input name="city" /></label></div>
+          <div><label>State <input name="state" /></label></div>
+        </div>
+        <div class="row">
+          <div><label>ZIP <input name="zip" /></label></div>
+          <div><label>Age <input name="age" inputmode="numeric" /></label></div>
+        </div>
+        <div class="row">
+          <div><label>Birth year <input name="birthYear" inputmode="numeric" /></label></div>
+          <div>
+            <label>Gender
+              <select name="gender">
+                <option value="">Select</option>
+                <option value="woman">Woman</option>
+                <option value="man">Man</option>
+                <option value="nonbinary">Non-binary</option>
+                <option value="prefer-not">Prefer not to say</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <label>Education <input name="education" /></label>
+        <label>Employment <input name="employment" /></label>
+        <label>Marital status <input name="maritalStatus" /></label>
+        <div class="row">
+          <div>
+            <label>Parent / kids
+              <select name="parent">
+                <option value="">Not answered</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <label>Homeowner
+              <select name="homeowner">
+                <option value="">Not answered</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Pool
+              <select name="poolOwner">
+                <option value="">Not answered</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <label>Pets
+              <select name="pets">
+                <option value="">Not answered</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <label>Devices (comma-separated) <input name="devices" placeholder="iPhone, Mac" /></label>
+        <label>Vehicle <input name="vehicle" /></label>
+        <label>Interests <input name="interests" /></label>
+        <button class="primary" type="submit">Save profile</button>
+      </form>
+
+      <h2>Import / export JSON</h2>
+      <p class="note">Compatible with a Hub profile object. Blocked keys (password, SSN, cards) are stripped.</p>
+      <textarea id="json" rows="8"></textarea>
+      <button class="ghost" id="export" type="button">Export JSON</button>
+      <button class="ghost" id="import" type="button">Import JSON</button>
+      <p class="note" id="msg"></p>
+    </div>
+    <script src="profile.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

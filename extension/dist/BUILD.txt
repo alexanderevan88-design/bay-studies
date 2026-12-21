@@ -1,0 +1,3 @@
+Bay Studies Autofill unpacked build
+manifest_version=3
+version=1.0.0

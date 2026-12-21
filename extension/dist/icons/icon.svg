@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Bay Studies">
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#C8401A"/>
+  <path d="M22 78c18-36 66-36 84 0" fill="none" stroke="#F4F1EA" stroke-width="8" stroke-linecap="round"/>
+  <path d="M40 62v32M88 62v32M22 94h84" fill="none" stroke="#F4F1EA" stroke-width="8" stroke-linecap="round"/>
+</svg>

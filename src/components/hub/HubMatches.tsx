@@ -3,8 +3,10 @@
 import { useMemo, useState } from "react";
 import { cleanTitle, payBadge, placeLabel, shortWhen } from "@/lib/display";
 import { prequalifyStudy, rankPrequal } from "@/lib/hubPrequal";
+import { studyHasSessionToday } from "@/lib/hubSlots";
 import type { HubFirmMap, HubProfile, HubQueue, HubTagKey } from "@/lib/hubTypes";
 import type { Study } from "@/lib/types";
+import { useNow } from "@/hooks/useNow";
 
 export function HubMatches({
   studies,
@@ -31,6 +33,7 @@ export function HubMatches({
 }) {
   const [showNoFit, setShowNoFit] = useState(false);
   const [showSkipped, setShowSkipped] = useState(false);
+  const now = useNow();
   const rows = useMemo(() => {
     const activeIds = new Set(queue.applications.map((a) => a.studyId));
     return rankPrequal(
@@ -52,6 +55,7 @@ export function HubMatches({
         title="Ready to apply"
         empty="No ready studies yet. Join a firm or answer a quick check."
         rows={ready}
+        now={now}
         onStart={onStart}
         onSkip={onSkip}
         onTag={onTag}
@@ -62,6 +66,7 @@ export function HubMatches({
         title="Quick check needed"
         empty="Nothing waiting on a yes/no from you."
         rows={quick}
+        now={now}
         onStart={onStart}
         onSkip={onSkip}
         onTag={onTag}
@@ -72,6 +77,7 @@ export function HubMatches({
         title="Join firm first"
         empty="You’re set for the firms behind today’s studies."
         rows={joinFirm}
+        now={now}
         onStart={onStart}
         onSkip={onSkip}
         onTag={onTag}
@@ -144,6 +150,7 @@ function Bucket({
   title,
   empty,
   rows,
+  now,
   onStart,
   onSkip,
   onTag,
@@ -153,6 +160,7 @@ function Bucket({
   title: string;
   empty: string;
   rows: { study: Study; result: ReturnType<typeof prequalifyStudy> }[];
+  now: number | null;
   onStart: (study: Study) => void;
   onSkip: (id: string) => void;
   onTag: (tag: HubTagKey, value: boolean) => void;
@@ -173,6 +181,7 @@ function Bucket({
               key={study.id}
               study={study}
               result={result}
+              now={now}
               onStart={() => onStart(study)}
               onSkip={() => onSkip(study.id)}
               onTag={onTag}
@@ -189,6 +198,7 @@ function Bucket({
 function MatchCard({
   study,
   result,
+  now,
   onStart,
   onSkip,
   onTag,
@@ -197,6 +207,7 @@ function MatchCard({
 }: {
   study: Study;
   result: ReturnType<typeof prequalifyStudy>;
+  now: number | null;
   onStart: () => void;
   onSkip: () => void;
   onTag: (tag: HubTagKey, value: boolean) => void;
@@ -204,6 +215,7 @@ function MatchCard({
   onNeedGender: () => void;
 }) {
   const pay = payBadge(study);
+  const today = now != null && studyHasSessionToday(study, new Date(now));
   return (
     <article className="rounded-[20px] border border-line bg-white p-4 shadow-card">
       <div className="flex items-start justify-between gap-3">
@@ -212,6 +224,22 @@ function MatchCard({
           <h3 className="mt-0.5 font-display text-[17px] font-bold leading-tight text-ink">
             {cleanTitle(study)}
           </h3>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {today && (
+              <span className="rounded-full bg-bridge px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+                Today
+              </span>
+            )}
+            <span
+              className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                result.portalLogin
+                  ? "bg-bay-tint text-bay"
+                  : "bg-cash-tint text-cash"
+              }`}
+            >
+              {result.portalLogin ? "Portal sign-in" : "Direct screener"}
+            </span>
+          </div>
         </div>
         <span className="rounded-[10px] bg-cash-tint px-2 py-0.5 font-display text-lg font-extrabold text-cash">
           {pay.text}

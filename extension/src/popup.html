@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bay Studies Autofill</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand">
+        <div class="mark">B</div>
+        <div>
+          <h1>Bay Studies</h1>
+          <p class="note">Local autofill · no telemetry</p>
+        </div>
+      </div>
+      <div class="status" id="status">Loading profile…</div>
+      <button class="primary" id="fill">Fill this page</button>
+      <button class="ghost" id="sync">Sync from Bay Studies Hub</button>
+      <label class="toggle">
+        Show on-page Fill button
+        <input type="checkbox" id="fab" />
+      </label>
+      <p class="note">Shortcut: Alt+Shift+B. We never press Submit or check consent boxes.</p>
+      <p><a href="https://bay-studies.vercel.app/hub" target="_blank" rel="noreferrer">Open Bay Studies Hub</a></p>
+      <p><a href="options.html" target="_blank">Edit profile / import JSON</a></p>
+    </div>
+    <script src="profile.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

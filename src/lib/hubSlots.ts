@@ -175,3 +175,9 @@ export function studyFitsAvailability(
   if (!slots.length) return true;
   return slots.some((s) => slotFitsAvailability(s, availability));
 }
+
+/** True when any parsed session date on the study is the local calendar day of `now`. */
+export function studyHasSessionToday(study: Study, now = new Date()): boolean {
+  const today = iso(now);
+  return studySlots(study, now).some((s) => s.isoDate === today);
+}
