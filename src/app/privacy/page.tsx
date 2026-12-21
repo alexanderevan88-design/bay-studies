@@ -56,6 +56,10 @@ export default function PrivacyPage() {
               save) — sensitive ones like date of birth are always confirmed
               before use
             </li>
+            <li>
+              Personal Hub profile, firm-join status, skipped studies, sign-up
+              packets, and booked schedule — also localStorage only
+            </li>
           </ul>
         </section>
 

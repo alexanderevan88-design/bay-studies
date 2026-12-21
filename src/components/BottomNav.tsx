@@ -39,6 +39,7 @@ function BottomNavInner() {
     (pathname.startsWith("/feed") || pathname.startsWith("/studies")) &&
     tab !== "saved";
   const savedActive = pathname.startsWith("/feed") && tab === "saved";
+  const hubActive = pathname.startsWith("/hub");
   const meActive =
     pathname.startsWith("/me") ||
     pathname.startsWith("/vault") ||
@@ -55,6 +56,7 @@ function BottomNavInner() {
         icon="feed"
         badge={unread > 0 ? unread : undefined}
       />
+      <TabLink href="/hub" label="Hub" active={hubActive} icon="hub" />
       <TabLink
         href="/feed?tab=saved"
         label="Saved"
@@ -76,7 +78,7 @@ function TabLink({
   href: string;
   label: string;
   active: boolean;
-  icon: "feed" | "saved" | "me";
+  icon: "feed" | "saved" | "me" | "hub";
   badge?: number;
 }) {
   return (
@@ -93,6 +95,7 @@ function TabLink({
         }`}
       >
         {icon === "feed" && <FeedIcon active={active} />}
+        {icon === "hub" && <HubIcon active={active} />}
         {icon === "saved" && <SavedIcon active={active} />}
         {icon === "me" && <MeIcon active={active} />}
         {badge != null && badge > 0 && (
@@ -120,6 +123,25 @@ function FeedIcon({ active }: { active: boolean }) {
         strokeLinecap="round"
         strokeLinejoin="round"
         d="M4 6h16M4 12h16M4 18h10"
+      />
+    </svg>
+  );
+}
+
+function HubIcon({ active }: { active: boolean }) {
+  return (
+    <svg
+      className={`h-5 w-5 ${active ? "text-sage-600" : ""}`}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      aria-hidden
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9.5z"
       />
     </svg>
   );
