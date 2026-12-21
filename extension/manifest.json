@@ -1,0 +1,103 @@
+{
+  "manifest_version": 3,
+  "name": "Bay Studies Autofill",
+  "version": "1.0.0",
+  "description": "Fill saved Bay Studies profile fields on research screeners. Never submits, never stores passwords, zero telemetry.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Bay Studies Autofill",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options.html",
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://bay-studies.vercel.app/*",
+    "http://localhost:3000/*",
+    "https://*.curionpanelist.com/*",
+    "https://curionpanelist.com/*",
+    "https://*.curioninsights.com/*",
+    "https://curioninsights.com/*",
+    "https://*.tasteocracy.com/*",
+    "https://tasteocracy.com/*",
+    "https://*.decipherinc.com/*",
+    "https://*.surveymonkey.com/*",
+    "https://*.focusgroup.com/*",
+    "https://focusgroup.com/*",
+    "https://*.sago.com/*",
+    "https://*.leopinions.com/*",
+    "https://leopinions.com/*",
+    "https://*.facilitymanagerplus.com/*",
+    "https://*.qualtrics.com/*",
+    "https://*.typeform.com/*",
+    "https://*.jotform.com/*",
+    "https://docs.google.com/forms/*",
+    "https://*.alchemer.com/*",
+    "https://*.surveygizmo.com/*",
+    "https://*.surveymethods.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bay-studies.vercel.app/*",
+        "http://localhost:3000/*"
+      ],
+      "js": ["src/profile.js", "src/content-hub.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.curionpanelist.com/*",
+        "https://curionpanelist.com/*",
+        "https://*.curioninsights.com/*",
+        "https://curioninsights.com/*",
+        "https://*.tasteocracy.com/*",
+        "https://tasteocracy.com/*",
+        "https://*.decipherinc.com/*",
+        "https://*.surveymonkey.com/*",
+        "https://*.focusgroup.com/*",
+        "https://focusgroup.com/*",
+        "https://*.sago.com/*",
+        "https://*.leopinions.com/*",
+        "https://leopinions.com/*",
+        "https://*.facilitymanagerplus.com/*",
+        "https://*.qualtrics.com/*",
+        "https://*.typeform.com/*",
+        "https://*.jotform.com/*",
+        "https://docs.google.com/forms/*",
+        "https://*.alchemer.com/*",
+        "https://*.surveygizmo.com/*",
+        "https://*.surveymethods.com/*"
+      ],
+      "js": [
+        "src/profile.js",
+        "src/safety.js",
+        "src/match.js",
+        "src/fill.js",
+        "src/content-fill.js"
+      ],
+      "css": ["src/content.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "fill-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Fill saved Bay Studies profile fields on this page"
+    }
+  }
+}

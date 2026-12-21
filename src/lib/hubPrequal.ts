@@ -128,7 +128,7 @@ function genderAgeRule(study: Study): {
 
 function areaFits(study: Study, areas: HubArea[]): boolean {
   if (!areas.length) return true;
-  if (study.modality === "remote") return areas.includes("online") || areas.length > 0;
+  if (study.modality === "remote") return areas.includes("online");
   const metros = new Set<Metro>();
   for (const a of areas) {
     if (a === "online") continue;
@@ -137,6 +137,32 @@ function areaFits(study: Study, areas: HubArea[]): boolean {
   if (metros.size === 0) return false;
   if (!study.metro?.length) return true;
   return study.metro.some((m) => metros.has(m));
+}
+
+/** Public screener hosts that open without a panel password. */
+const DIRECT_SCREENER_RE =
+  /(?:^|\.)decipherinc\.com|surveymonkey\.com|qualtrics\.com|tfaforms\.com|jotform\.com|typeform\.com|docs\.google\.com\/forms|alchemer\.com|surveygizmo\.com|surveymethods\.com|survey\.sago\.com|userinterviews\.com\/projects\//i;
+
+/** Password-portal hosts used by Bay Area panels. */
+const PORTAL_HOST_RE =
+  /curionpanelist\.com|curioninsights\.com|focusgroup\.com|facilitymanagerplus\.com|myaccount\.tasteocracy\.com|participate\.fieldwork\.com|pate\.fieldwork\.com/i;
+
+export function isDirectScreenerUrl(url: string | undefined): boolean {
+  return !!url && DIRECT_SCREENER_RE.test(url);
+}
+
+export function isPortalLoginStudy(
+  study: Study,
+  firm?: HubFirm
+): boolean {
+  const url = study.applyUrl ?? "";
+  if (isDirectScreenerUrl(url)) return false;
+  const hay = `${study.firm} ${study.firmDomain ?? ""} ${url}`.toLowerCase();
+  if (PORTAL_HOST_RE.test(hay)) return true;
+  if (/facilitymanagerplus/.test(hay)) return true;
+  if (/tasteocracy/.test(hay) && !isDirectScreenerUrl(url)) return true;
+  if (firm?.portal) return true;
+  return loginAccess(study) != null;
 }
 
 function payFits(study: Study, profile: HubProfile, areaOk: boolean): boolean {
@@ -185,8 +211,8 @@ export function prequalifyStudy(
   const firmId = firm?.id ?? null;
   const status = firmId ? firmStatus(firms, firmId) : "not-started";
   const firmJoined = status === "joined";
-  const access = loginAccess(study);
-  const directLink = !access && !firm?.portal;
+  const portalLogin = isPortalLoginStudy(study, firm);
+  const directLink = !portalLogin;
 
   const age = typeof profile.age === "number" ? profile.age : null;
   const { ageMin, ageMax, genders } = study.eligibility ?? { notes: "" };
@@ -379,6 +405,8 @@ export function prequalifyStudy(
     firmId,
     firmJoined,
     directLink,
+    portalLogin,
+    accessKind: portalLogin ? "portal" : "direct",
     firmNotes: firmNotesFor(study, firm),
   };
 }
